@@ -17,7 +17,7 @@ Kiro built and iterated on the Canal Town play test. The same player controller 
 - [Shared player controller](../player.js)
 - [Two-page build configuration](../vite.config.js)
 
-The release uses the project’s blocky Blender boatman with hand-keyed motion clips. The original controller handles scale, movement and rowing in both browser scenes.
+The release uses the original blocky Blender boatman with retargeted Mixamo motion and the project’s hand-keyed rowing clip. The original controller handles scale, movement and rowing in both browser scenes.
 
 ## Session checkpoints
 

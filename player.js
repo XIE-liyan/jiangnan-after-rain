@@ -8,13 +8,12 @@ import { createFish } from './fish.js';
 T.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 T.Mesh.prototype.raycast = acceleratedRaycast;
 
-// Preserve the town's movement speeds. Playback follows the stride speeds
-// measured by the hand-keyed Blender export before the boatman's 0.9 scale.
+// Body and gait in metres, scaled by the town controller.
 const MODEL = 'models/player-blocky.glb';
-const WALK_MPS = .93 * .9 * 1.9;
-const RUN_MPS = 3.89 * .9 * 1.25;
-const WALK_RATE = WALK_MPS / (1.271 * .9);
-const RUN_RATE = RUN_MPS / (2.867 * .9);
+const WALK_RATE = 1.9;
+const WALK_MPS = .93 * .9 * WALK_RATE;
+const RUN_RATE = 1.25;
+const RUN_MPS = 3.89 * .9 * RUN_RATE;
 const STEP_UP_M = .36;
 const STEP_DOWN_M = .6;
 const RADIUS_M = .28;

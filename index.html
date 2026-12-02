@@ -1,64 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#16252b">
-    <link rel="icon" href="data:,">
-    <title>Jiangnan After Rain · River Walk</title>
+    <title>Jiangnan After Rain</title>
+    <meta http-equiv="refresh" content="0; url=./play.html?look=real&amp;time=day">
   </head>
   <body>
-    <main id="viewport" aria-label="Jiangnan river walk">
-      <header class="title"><h1>Jiangnan After Rain</h1><p id="scene-label">Dusk · Rain</p></header>
-      <div class="tools" aria-label="Display controls">
-        <button id="sound" type="button" aria-pressed="false">Sound</button>
-        <button id="toggle-ui" type="button" aria-pressed="false">Hide controls</button>
-      </div>
-      <div id="boat-comparison" class="boat-compare" role="group" aria-label="Boat model comparison" hidden>
-        <button data-boat-model="original" type="button" aria-pressed="false">Original</button>
-        <button data-boat-model="blender" type="button" aria-pressed="true">Blender model</button>
-      </div>
-      <div class="hotspots" aria-label="Scene interactions">
-        <button type="button" data-hotspot="tea" data-lamp="tea" aria-pressed="true" hidden>Teahouse lamp</button>
-        <button type="button" data-hotspot="bridge" data-lamp="bridge" aria-pressed="true" hidden>Bridge lamp</button>
-        <button type="button" data-hotspot="boat" data-lamp="boat" aria-pressed="false" hidden>Boat lamp</button>
-        <button type="button" id="tea-shade" data-hotspot="shade" aria-pressed="false" hidden>Raise the blind</button>
-      </div>
-      <nav aria-label="River walk controls">
-        <div class="settings">
-          <div class="choice" role="group" aria-label="Weather">
-            <button type="button" data-weather="rain" aria-pressed="true">Rain</button>
-            <button type="button" data-weather="mist" aria-pressed="false">Mist</button>
-            <button type="button" data-weather="clear" aria-pressed="false">Clear</button>
-          </div>
-          <div class="choice" role="group" aria-label="Time of day">
-            <button type="button" data-period="morning" aria-pressed="false">Morning</button>
-            <button type="button" data-period="dusk" aria-pressed="true">Dusk</button>
-            <button type="button" data-period="night" aria-pressed="false">Night</button>
-          </div>
-        </div>
-        <div class="view-row" role="group" aria-label="Viewpoints">
-          <button type="button" data-view="bridge" aria-pressed="true">Bridge</button>
-          <button type="button" data-view="water" aria-pressed="false">Waterline</button>
-          <button type="button" data-view="tea" aria-pressed="false">Teahouse</button>
-          <button type="button" data-view="river" aria-pressed="false">Canal</button>
-          <button type="button" data-view="court" aria-pressed="false">Courtyard</button>
-          <button type="button" data-view="boat" aria-pressed="false">Boat</button>
-          <button type="button" data-view="covered" aria-pressed="false">Covered bridge</button>
-          <button type="button" data-view="harbor" aria-pressed="false">South landing</button>
-          <button type="button" data-view="overview" aria-pressed="false">Overview</button>
-        </div>
-        <div class="local-actions">
-          <button id="sail" type="button" aria-pressed="false">Ride the boat</button>
-          <button id="touch-water" type="button">Ripple</button>
-          <button id="play" type="button" aria-pressed="false">Play as boatman</button>
-          <a class="town-link" href="./play.html">Explore canal town</a>
-        </div>
-      </nav>
-      <p id="play-hint" class="play-hint" hidden>WASD Move · Shift Run · Space Jump · F Fly · Drag to look · E Board / Exit · Esc Stop playing<span id="play-msg"></span></p>
-      <p id="notice" role="status" hidden></p>
-      <p id="interaction-status" class="sr-only" role="status"></p>
-    </main>
-    <script type="module" src="./main.js"></script>
+    <a href="./play.html?look=real&amp;time=day">Explore the canal town</a>
   </body>
 </html>

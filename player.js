@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { createBoatmanAvatar } from './boatman-avatar.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { acceleratedRaycast, computeBoundsTree } from 'three-mesh-bvh';
 import { waterY as riverWaterY, waterBank, currentAt, landing } from './river-field.js';
 import { createBird } from './bird.js';
@@ -8,9 +8,13 @@ import { createFish } from './fish.js';
 T.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 T.Mesh.prototype.raycast = acceleratedRaycast;
 
-// Body and gait are in metres, scaled by the town controller.
-const WALK_MPS = 1.6;
-const RUN_MPS = 4.38;
+// Preserve the town's movement speeds. Playback follows the stride speeds
+// measured by the hand-keyed Blender export before the boatman's 0.9 scale.
+const MODEL = 'models/player-blocky.glb';
+const WALK_MPS = .93 * .9 * 1.9;
+const RUN_MPS = 3.89 * .9 * 1.25;
+const WALK_RATE = WALK_MPS / (1.271 * .9);
+const RUN_RATE = RUN_MPS / (2.867 * .9);
 const STEP_UP_M = .36;
 const STEP_DOWN_M = .6;
 const RADIUS_M = .28;
@@ -82,7 +86,8 @@ export async function createPlayer({ scene, camera, dom, boat, exclude, status, 
   const RADIUS = RADIUS_M * S;
   const G = GRAVITY_M * S;
   const waterY = world.waterY;
-  const { model, clips } = createBoatmanAvatar();
+  const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}${MODEL}`);
+  const model = gltf.scene;
   model.scale.setScalar(S);
   model.traverse((node) => {
     if (!node.isMesh) return;
@@ -109,7 +114,18 @@ export async function createPlayer({ scene, camera, dom, boat, exclude, status, 
   let puffAge = 9;
   const mixer = new T.AnimationMixer(model);
   const actions = {};
-  for (const clip of clips) actions[clip.name] = mixer.clipAction(clip);
+  for (const clip of gltf.animations) {
+    // Keep the clips in place: horizontal hip travel would fight the controller.
+    for (const track of clip.tracks) {
+      if (!/Hips\.position$/.test(track.name)) continue;
+      const v = track.values;
+      for (let i = 0; i < v.length; i += 3) { v[i] = v[0]; v[i + 2] = v[2]; }
+    }
+    actions[clip.name] = mixer.clipAction(clip);
+  }
+  for (const name of ['idle', 'walk', 'run', 'row']) {
+    if (!actions[name]) throw new Error(`Missing player clip: ${name}`);
+  }
   const weights = {};
   for (const name of ['idle', 'walk', 'run', 'row', 'fall']) {
     if (!actions[name]) continue;
@@ -117,6 +133,8 @@ export async function createPlayer({ scene, camera, dom, boat, exclude, status, 
     actions[name].setEffectiveWeight(0);
     weights[name] = name === 'idle' ? 1 : 0;
   }
+  actions.walk.timeScale = WALK_RATE;
+  actions.run.timeScale = RUN_RATE;
   const AIR_CLIP = actions.fall ? 'fall' : 'run';
   const hands = ['LeftHandMiddle1', 'RightHandMiddle1'].map((name) => {
     let found = null;

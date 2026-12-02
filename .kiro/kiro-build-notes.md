@@ -17,7 +17,7 @@ Kiro built and iterated on the Canal Town play test. The same player controller 
 - [Shared player controller](../player.js)
 - [Two-page build configuration](../vite.config.js)
 
-The release avatar uses project-authored geometry and keyframes in [boatman-avatar.js](../boatman-avatar.js). It exercises the same movement and boarding controller.
+The release uses the project’s blocky Blender boatman with hand-keyed motion clips. The original controller handles scale, movement and rowing in both browser scenes.
 
 ## Session checkpoints
 

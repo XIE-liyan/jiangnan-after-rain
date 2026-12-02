@@ -1,5 +1,5 @@
 // Play test of the young boatman in the 环河街镇 whitebox (real metres, water at y = 0).
-// The town and boat are Blender exports. The boatman is built in Three.js.
+// The town, boat and blocky boatman are Blender exports.
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
@@ -18,7 +18,7 @@ const status = { set textContent(text) { message.textContent = text; } };
 // ?time=dawn | day | dusk | night and ?rain=1 pick the sky; the buttons change them live.
 const params = new URLSearchParams(location.search);
 const look = params.get('look') ?? 'real';
-const sky0 = { period: PERIODS[params.get('time')] ? params.get('time') : 'dusk', rain: params.get('rain') !== '0' };
+const sky0 = { period: PERIODS[params.get('time')] ? params.get('time') : 'day', rain: params.get('rain') === '1' };
 for (const link of document.querySelectorAll('[data-look]')) link.setAttribute('aria-current', String(link.dataset.look === look));
 // The wupeng model is authored for the 0.56-units-per-metre river street.
 const BOAT_SCALE = 1 / .56;
@@ -276,7 +276,7 @@ float caustic(vec2 uv, float t) {
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.time ? b.dataset.time === sky.period : sky.raining));
     const q = new URLSearchParams(location.search);
     q.set('time', sky.period);
-    q.set('rain', sky.raining ? '1' : '0');
+    if (sky.raining) q.set('rain', '1'); else q.delete('rain');
     history.replaceState(null, '', `?${q}`);
     for (const link of document.querySelectorAll('[data-look]')) {
       const l = new URLSearchParams(q);

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Jiangnan After Rain · Canal Town</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #9aa3a8; overflow: hidden; font-family: -apple-system, "PingFang SC", sans-serif; }
+      #viewport { position: fixed; inset: 0; }
+      canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+      .hud { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); margin: 0; padding: 7px 14px;
+        font-size: 13px; color: #eef3f1; background: rgba(16, 28, 32, .62); border-radius: 6px; text-align: center; pointer-events: none; }
+      @media (max-width: 1100px) { .hud { top: 88px; width: min(610px, 87vw); } }
+      .hud span { display: block; margin-top: 3px; color: #f2dfae; }
+      .hud span:empty { display: none; }
+      .looks { position: fixed; top: 14px; right: 14px; display: flex; gap: 4px; margin: 0; }
+      .looks a { padding: 6px 11px; font-size: 13px; color: #eef3f1; background: rgba(16, 28, 32, .62); border-radius: 6px; text-decoration: none; }
+      .looks a[aria-current="true"] { background: #f2dfae; color: #1b2a2c; }
+      .sky { position: fixed; top: 50px; right: 14px; display: flex; gap: 4px; margin: 0; }
+      .sky button { padding: 6px 11px; font: inherit; font-size: 13px; color: #eef3f1; background: rgba(16, 28, 32, .62); border: 0; border-radius: 6px; cursor: pointer; }
+      .sky button[aria-pressed="true"] { background: #f2dfae; color: #1b2a2c; }
+      .sky button[data-rain], .sky button[data-sound] { margin-left: 8px; }
+      #underwater { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+        background: radial-gradient(ellipse at 50% 40%, rgba(80, 170, 160, .05) 40%, rgba(10, 60, 60, .45) 100%); }
+      #underwater.on { opacity: 1; }
+      #loading { position: fixed; inset: 0; display: grid; place-items: center; color: #20302f; font-size: 15px; }
+    </style>
+  </head>
+  <body>
+    <main id="viewport" aria-label="Interactive canal town"></main>
+    <div id="underwater"></div>
+    <p class="hud">WASD Move · Shift Run · Space Jump · E Board / Exit · F Fly · G Swim · Drag to look<span id="msg" aria-live="polite"></span></p>
+    <nav class="looks" aria-label="Scene style"><a href="./">River walk</a><a data-look="white" href="?look=white">Blockout</a><a data-look="real" href="?look=real">Realistic</a><a data-look="toon" href="?look=toon">Illustrated</a></nav>
+    <nav class="sky" aria-label="Time and weather"><button data-time="dawn">Dawn</button><button data-time="day">Day</button><button data-time="dusk">Dusk</button><button data-time="night">Night</button><button data-rain="1">Rain</button><button data-sound="1" aria-pressed="false" title="Toggle with M">Sound</button></nav>
+    <p id="loading" role="status">Loading the canal town…</p>
+    <script type="module" src="./play.js"></script>
+  </body>
+</html>

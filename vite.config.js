@@ -7,7 +7,6 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         play: resolve(import.meta.dirname, 'play.html'),
-        riverWalk: resolve(import.meta.dirname, 'river-walk.html'),
       },
     },
   },

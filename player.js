@@ -86,6 +86,8 @@ export async function createPlayer({ scene, camera, dom, boat, exclude, status, 
   const RADIUS = RADIUS_M * S;
   const G = GRAVITY_M * S;
   const waterY = world.waterY;
+  const initialView = world.initialView;
+  const initialDistance = (initialView?.distance ?? 5) * S;
   const gltf = await new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}${MODEL}`);
   const model = gltf.scene;
   model.scale.setScalar(S);
@@ -213,10 +215,10 @@ export async function createPlayer({ scene, camera, dom, boat, exclude, status, 
     facing: 0,
     turnRate: 0,
     yaw: 2.6,
-    pitch: .36,
-    distance: 5 * S,
+    pitch: initialView?.pitch ?? .36,
+    distance: initialDistance,
     flyDistance: 6 * S,
-    camDistance: 5 * S,
+    camDistance: initialDistance,
     boat: { x: 0, z: 0, yaw: 0, speed: 0, turn: 0 },
     // Counters for the sound: landings, falls into the water, boarding; and the swallow's effort.
     events: { land: 0, splash: 0, board: 0, jump: 0, airJump: 0, dive: 0, leap: 0, surface: 0 },
@@ -235,7 +237,7 @@ export async function createPlayer({ scene, camera, dom, boat, exclude, status, 
       const h = streetAt(p.x, p.z);
       state.position.set(p.x, h ?? p.y, p.z);
       state.facing = p.facing;
-      state.yaw = p.facing + Math.PI;
+      state.yaw = initialView?.yaw ?? (p.facing + Math.PI);
     } else {
       const search = world.spawnSearch;
       for (let dx = .5; dx < 3; dx += .1) {
@@ -765,7 +767,7 @@ export async function createPlayer({ scene, camera, dom, boat, exclude, status, 
     camera.far = Math.max(camera.far, 400 * S);
     camera.updateProjectionMatrix();
     // Look a little past the player so it sits in the lower part of the frame.
-    const lift = flying ? .1 : .35;
+    const lift = flying ? .1 : (initialView?.lift ?? .35);
     camera.lookAt(aim.x - tmp2.x * .8 * S, aim.y + lift * S, aim.z - tmp2.z * .8 * S);
   }
 

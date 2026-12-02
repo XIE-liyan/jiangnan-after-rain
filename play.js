@@ -337,6 +337,8 @@ float caustic(vec2 uv, float t) {
     water: (x, z) => isWater(x, z),
     bed: (x, z) => bedAt(x, z),
     spawn: { x: back.x, y: mask.street, z: back.z, facing: Math.atan2(Math.cos(mooring.a), Math.sin(mooring.a)) },
+    // Frame the riverside lodge and the canal together at the landing.
+    initialView: { yaw: 4.70, pitch: .439, distance: 10.67, lift: .81 },
     // Plants would trap the player in hedges; walk through them in the whitebox.
     collides: (mesh) => !/plant|grass/i.test([mesh.material].flat()[0]?.name ?? ''),
   };
